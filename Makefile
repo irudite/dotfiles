@@ -1,6 +1,6 @@
 DPL := echo "y" | sudo pacman -S # Download packages on Arch-based Linux 
-DPM := echo "y" | brew install   # Download packages on MacOS
-LK := ln -svf                    # Link config directories/files
+LK := ln -svfn                   # Link config directories/files
+GHOSTTY_MAC := "$(HOME)/Library/Application Support/com.mitchellh.ghostty"
 
 .PHONY: zsh linux_packages mac_packages yay link
 
@@ -30,19 +30,18 @@ linux_packages: yay
 	yay -S spotify
 
 mac_packages:
-	$(DPM) git neovim gcc cmake clang 
-	$(DPM) nodejs npm jdk-openjdk python
-	$(DPM) tree
-	$(DPM) discord firefox spotify alacritty tmux
+	brew bundle --file=~/dotfiles/Brewfile
 
 link:
-	rm -rf ~/.config/alacritty
-	rm -rf ~/.config/nvim
-	rm ~/.gitconfig
-	rm ~/.tmux.conf
-	rm ~/.zshrc
+	mkdir -p ~/.config
+	rm -rf ~/.config/nvim ~/.config/ghostty ~/.config/btop ~/.config/fastfetch
+	rm -f ~/.gitconfig ~/.zshrc ~/.p10k.zsh
+	# Ghostty on macOS also loads this file, which would override ~/.config/ghostty
+	rm -f $(GHOSTTY_MAC)/config.ghostty $(GHOSTTY_MAC)/config
 	$(LK) ~/dotfiles/nvim ~/.config/nvim
-	$(LK) ~/dotfiles/alacritty ~/.config/alacritty
+	$(LK) ~/dotfiles/ghostty ~/.config/ghostty
+	$(LK) ~/dotfiles/btop ~/.config/btop
+	$(LK) ~/dotfiles/fastfetch ~/.config/fastfetch
 	$(LK) ~/dotfiles/.gitconfig ~/.gitconfig
-	$(LK) ~/dotfiles/.tmux.conf ~/.tmux.conf
 	$(LK) ~/dotfiles/.zshrc ~/.zshrc
+	$(LK) ~/dotfiles/.p10k.zsh ~/.p10k.zsh

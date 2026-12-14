@@ -17,8 +17,10 @@ vim.opt.wrap = false -- text wrapping
 vim.opt.swapfile = false -- do not write a swapfile for buffer
 vim.opt.backup = false -- do not backup buffer
 
-vim.opt.hlsearch = false -- do not highlight search
+vim.opt.hlsearch = true -- highlight all search matches
 vim.opt.incsearch = true -- search while typing the query
+vim.opt.ignorecase = true -- case-insensitive search...
+vim.opt.smartcase = true -- ...unless the query contains a capital letter
 
 vim.opt.termguicolors = true -- enables 24-bit color
 
@@ -36,8 +38,18 @@ vim.opt.cmdheight = 0 -- hide the command line
 vim.opt.list = true -- enable showing hidden characters
 vim.opt.listchars = {
 	tab = "▸  ", -- show triangle for tab character
+	leadmultispace = "┊   ", -- indent guides, resized per buffer below
 }
 
+local function update_indent_guides()
+	local width = vim.fn.shiftwidth()
+	vim.opt_local.listchars:append({ leadmultispace = "┊" .. string.rep(" ", width - 1) })
+end
+vim.api.nvim_create_autocmd("BufWinEnter", { callback = update_indent_guides })
+vim.api.nvim_create_autocmd("OptionSet", {
+	pattern = { "shiftwidth", "tabstop" },
+	callback = update_indent_guides,
+})
+
 vim.opt.winborder = "rounded" -- default to rounded window borders
--- TODO give popup menu rounded border when PR #25541 is released
--- https://github.com/neovim/neovim/pull/25541
+vim.opt.pumborder = "rounded" -- rounded border for the completion menu

@@ -3,11 +3,11 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 -- Open file explorer
-vim.keymap.set("n", "<leader>vf", vim.cmd.NvimTreeOpen)
+vim.keymap.set("n", "<leader>vf", vim.cmd.NvimTreeOpen, { desc = "[V]iew [F]ile explorer" })
 
 -- Moves to beginning or end of a line
-vim.keymap.set({ "n", "v" }, "H", "0^")
-vim.keymap.set({ "n", "v" }, "L", "$")
+vim.keymap.set({ "n", "v" }, "H", "0^", { desc = "Go to start of line" })
+vim.keymap.set({ "n", "v" }, "L", "$", { desc = "Go to end of line" })
 
 -- Moves half page up/down
 vim.keymap.set("n", "J", "10j", { desc = "Move cursor half page down" })
@@ -20,6 +20,7 @@ vim.keymap.set({ "n", "v" }, "<Leader>P", '"+p', { desc = "[P]aste from system c
 -- Center cursor during searches
 vim.keymap.set("n", "n", "nzzzv", { desc = "Go to next search result" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Go to prev search result" })
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
 
 -- LSP keymaps
 vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, { desc = "[G]o to [D]efinition" })
