@@ -25,7 +25,11 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highl
 -- Splits
 vim.keymap.set("n", "s", "<Nop>")
 vim.keymap.set("n", "sv", "<cmd>vsplit<CR>", { desc = "[S]plit [V]ertical (side by side)" })
-vim.keymap.set("n", "sh", "<cmd>split<CR>", { desc = "[S]plit [H]orizontal (stacked)" })
+vim.keymap.set("n", "ss", "<cmd>split<CR>", { desc = "[S]plit horizontal (stacked)" })
+vim.keymap.set("n", "sh", "<C-w>h", { desc = "Go to left split" })
+vim.keymap.set("n", "sj", "<C-w>j", { desc = "Go to lower split" })
+vim.keymap.set("n", "sk", "<C-w>k", { desc = "Go to upper split" })
+vim.keymap.set("n", "sl", "<C-w>l", { desc = "Go to right split" })
 
 -- LSP keymaps
 vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, { desc = "[G]o to [D]efinition" })
