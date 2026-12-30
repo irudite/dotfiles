@@ -28,6 +28,9 @@ vim.opt.scrolloff = 8 -- lines between screen top/bottom and cursor
 vim.opt.signcolumn = "yes" -- column for signs (breakpoint/error/warning)
 vim.opt.colorcolumn = "81" -- draw column at 80 characters
 
+vim.opt.splitright = true -- open vertical splits to the right
+vim.opt.splitbelow = true -- open horizontal splits below
+
 vim.opt.isfname:append("@-@") -- allow @ in file names
 
 vim.opt.timeout = true -- allow key presses to timeout
